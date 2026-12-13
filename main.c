@@ -127,8 +127,9 @@ static void bind(const Tex *t, int filter) {
 
 static void quad(const Tex *t, float x, float y, float w, float h, float u0, float v0, float u1, float v1) {
     TVtx *v = (TVtx *)sceGuGetMemory(2 * sizeof(TVtx));
-    v[0].u = u0; v[0].v = v0; v[0].x = x;     v[0].y = y;     v[0].z = 0;
-    v[1].u = u1; v[1].v = v1; v[1].x = x + w; v[1].y = y + h; v[1].z = 0;
+    /* modo 2D (through): UV em texels, nao normalizado */
+    v[0].u = u0 * t->pw; v[0].v = v0 * t->ph; v[0].x = x;     v[0].y = y;     v[0].z = 0;
+    v[1].u = u1 * t->pw; v[1].v = v1 * t->ph; v[1].x = x + w; v[1].y = y + h; v[1].z = 0;
     sceGuDrawArray(GU_SPRITES, GU_TEXTURE_32BITF | GU_VERTEX_32BITF | GU_TRANSFORM_2D, 2, 0, v);
 }
 
